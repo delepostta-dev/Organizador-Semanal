@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizador semanal · Kit Juanma Solís</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Kit paso 2: de tus números a tu semana. Una columna, pensada para el celular. Marca: negro + amarillo sobre claro. */
+  --ink:#141414; --bg:#FAFAF7; --card:#FFFFFF; --line:#E4E1D8; --muted:#6B6860; --md:#B8B4AA;
+  --accent:#EEB625; --soft:#FBF1D3; --chip:#F0EEE8;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--ink);color:#fff;padding:20px 0 28px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-weight:600;font-size:15px;line-height:1.1}
+.brand small{display:block;font-size:8.5px;letter-spacing:.38em;color:var(--md);font-weight:500;margin-top:4px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-top:24px}
+.eyebrow::before{content:"";width:16px;height:3px;background:var(--accent)}
+h1{font-weight:600;font-size:clamp(28px,7vw,42px);line-height:1.08;margin:10px 0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+header p{margin:0;color:var(--md);max-width:52ch}
+.kitsteps{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.kitsteps a,.kitsteps span{font-size:12px;border:1px solid #333;border-radius:999px;padding:5px 11px;text-decoration:none;color:#E9E6DE}
+.kitsteps .on{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+
+main{padding:22px 0 40px;display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accent);font-weight:600;font-size:13px;display:grid;place-items:center;flex:none}
+.ph h2{margin:0;font-size:17px;font-weight:600}
+.ph small{margin-left:auto;color:var(--muted);font-size:12px}
+.lead{color:var(--muted);font-size:13.5px;margin:-4px 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:grid;gap:5px}
+.field label{font-size:12px;font-weight:600;color:var(--muted)}
+.field input{border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:17px;font-weight:600;background:var(--bg);width:100%;font-variant-numeric:tabular-nums}
+.field input:focus{border-color:var(--ink);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:500;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sub{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 8px}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.hint a{font-weight:600}
+
+/* Platos */
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.plate{background:var(--bg);border-radius:14px;padding:12px;border:1px solid var(--line)}
+.plate h3{margin:0 0 2px;font-size:14px;font-weight:600}
+.plate .t{font-size:12px;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.hands{display:grid;gap:5px}
+.hand{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 8px;border-radius:8px;background:var(--card)}
+.hand b{font-weight:600;font-variant-numeric:tabular-nums}
+.daytot{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.daytot span{background:var(--soft);border-radius:8px;padding:6px 10px}
+.daytot b{font-variant-numeric:tabular-nums}
+
+/* Semana */
+.wtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.wtools button{border:1.5px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.day{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.day h3{margin:0 0 8px;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+.day h3 span{font-weight:500;color:var(--muted);font-size:12px}
+.slot{display:grid;gap:3px;margin-top:8px}
+.slot label{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.slot select{border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--card);font-size:13.5px;width:100%}
+.slot select:focus{border-color:var(--ink);outline:none}
+
+/* Detalle */
+details.meal{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:8px}
+details.meal summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.meal summary::-webkit-details-marker{display:none}
+details.meal summary span{color:var(--muted);font-weight:500;font-size:12px}
+details.meal ul{margin:0;padding:0 12px 12px 30px;font-size:13.5px}
+details.meal li{margin:3px 0}
+
+/* Compras y cocina */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.shop div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.shop h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.shop ul{margin:0;padding:0;list-style:none;font-size:13.5px}
+.shop li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.shop li:first-child{border-top:0}
+.shop li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prep{display:grid;gap:10px}
+.prep div{border-left:4px solid var(--accent);background:var(--bg);border-radius:0 12px 12px 0;padding:10px 12px}
+.prep b{display:block;font-size:14px}
+.prep ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-weight:600;cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.out{background:var(--card);color:var(--ink)}
+.next{background:var(--ink);color:#fff;border-radius:18px;padding:18px 16px;display:grid;gap:10px}
+.next .k{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:600}
+.next h2{margin:0;font-size:19px;font-weight:600;text-wrap:balance}
+.next p{margin:0;color:#D8D4CA;font-size:14px}
+.next .btn{background:var(--accent);border-color:var(--accent);color:var(--ink);justify-self:start}
+.cta{background:var(--accent);border-radius:18px;padding:18px 16px}
+.cta h2{margin:0 0 6px;font-size:18px;font-weight:600}
+.cta p{margin:0 0 12px;font-size:14px}
+.cta .btn{background:var(--ink);color:#fff}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:4px 0 26px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{header .kitsteps,.wtools,.acts,.next,.cta,.toast,#prefsPanel{display:none!important}body{background:#fff}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 50H31M69 50H94" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="12" y="31" width="8" height="38" rx="3" fill="#fff"/><rect x="22" y="37" width="5" height="26" rx="2" fill="#fff"/><rect x="80" y="31" width="8" height="38" rx="3" fill="#fff"/><rect x="73" y="37" width="5" height="26" rx="2" fill="#fff"/><polyline points="31,50 39,50 44,35 51,65 56,42 60,50 69,50" fill="none" stroke="#EEB625" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Juanma Solís</b><small>COACHING ONLINE</small></div>
+    </div>
+    <div class="eyebrow">KIT · PASO 2 DE 3</div>
+    <h1>De tus números <em>a tu semana</em></h1>
+    <p>Poné las calorías y la proteína que te dio la calculadora. Te las paso a porciones con la mano, armás tu semana y te llevás la lista de compras.</p>
+    <nav class="kitsteps" aria-label="Pasos del kit">
+      <a href="https://delepostta-dev.github.io/Calculadora-Calor-as/" target="_blank" rel="noopener">1 · Calculadora</a>
+      <span class="on" aria-current="page">2 · Organizador</span>
+      <a href="https://delepostta-dev.github.io/Chequeo-Semanal/" target="_blank" rel="noopener">3 · Chequeo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="h1n">
+    <div class="ph"><span class="num">1</span><h2 id="h1n">Tus números</h2></div>
+    <p class="lead">Usá el punto medio del rango que te dio la calculadora: el de déficit si querés bajar grasa, el de mantenimiento si querés mantener.</p>
+    <div class="grid2">
+      <div class="field"><label for="kcal">Calorías por día</label><input id="kcal" type="number" inputmode="numeric" min="1200" max="5000" step="50"></div>
+      <div class="field"><label for="prot">Proteína por día (g)</label><input id="prot" type="number" inputmode="numeric" min="50" max="300" step="5"></div>
+    </div>
+    <p class="sub">¿Cuántas comidas hacés por día?</p>
+    <div class="chips" id="mealsChips" role="group" aria-label="Comidas por día"></div>
+    <p class="hint">¿No tenés tus números? <a href="https://delepostta-dev.github.io/Calculadora-Calor-as/" target="_blank" rel="noopener">Calculalos acá</a> (paso 1 del kit).</p>
+  </section>
+
+  <section class="panel" id="prefsPanel" aria-labelledby="hpf">
+    <div class="ph"><span class="num" aria-hidden="true">+</span><h2 id="hpf">¿Algo que no comés?</h2><small>Opcional</small></div>
+    <div class="chips" id="prefChips" role="group" aria-label="Alimentos que no comés"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h2n">
+    <div class="ph"><span class="num">2</span><h2 id="h2n">Tu plato en cada comida</h2></div>
+    <p class="lead">Así se traducen tus números a porciones con la mano. No hace falta balanza.</p>
+    <div class="plates" id="plates"></div>
+    <div class="daytot" id="dayTot"></div>
+    <p class="hint">Palma = proteína (≈ 25 g) · Mano ahuecada = carbohidratos (≈ 25 g) · Pulgar = grasa (≈ 10 g) · Puño = verduras. Son aproximaciones: el chequeo semanal te dice si hace falta ajustar.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h3n">
+    <div class="ph"><span class="num">3</span><h2 id="h3n">Armá tu semana</h2></div>
+    <p class="lead">Ya te la dejé armada con variedad. Cambiá lo que quieras: todas las opciones respetan tus porciones.</p>
+    <div class="wtools"><button type="button" id="btnVary">Mezclar de nuevo</button><button type="button" id="btnSame">Mismo menú de lunes a viernes</button></div>
+    <div class="days" id="days"></div>
+    <p class="sub">Cómo armar cada comida (con tus cantidades)</p>
+    <div id="recipes"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h4n">
+    <div class="ph"><span class="num">4</span><h2 id="h4n">Tu lista de compras</h2><small>para la semana</small></div>
+    <div class="shop" id="shop"></div>
+    <p class="hint">Cantidades aproximadas en crudo. Redondeá a lo que venga en el súper.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h5n">
+    <div class="ph"><span class="num">5</span><h2 id="h5n">Cociná 2 veces, comé toda la semana</h2></div>
+    <div class="prep" id="prep"></div>
+    <div class="acts" style="margin-top:14px"><button class="btn" type="button" id="btnCopy">Copiar mi semana</button><button class="btn out" type="button" id="btnPrint">Imprimir o guardar en PDF</button></div>
+  </section>
+
+  <section class="next" aria-labelledby="hnx">
+    <span class="k">KIT · PASO 3</span>
+    <h2 id="hnx">En una semana, chequeá si está funcionando</h2>
+    <p>La calculadora es una estimación. El chequeo semanal te dice si seguir igual o ajustar, con tu peso promedio, tu cintura y tu constancia.</p>
+    <a class="btn" href="https://delepostta-dev.github.io/Chequeo-Semanal/" target="_blank" rel="noopener">Ir al chequeo semanal</a>
+  </section>
+
+  <section class="cta" aria-labelledby="hcta">
+    <h2 id="hcta">¿Querés que lo revisemos juntos?</h2>
+    <p>Copiá tu semana y mandámela. Te digo qué ajustaría según tu rutina real, tus horarios y tu entrenamiento.</p>
+    <a class="btn" href="https://wa.me/message/2Q52S7TE3VSGA1" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+  </section>
+  <p class="note">Son estimaciones orientativas, no un plan clínico. No es para menores de 18, embarazo ni condiciones médicas sin consultar antes con un profesional.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ===== Alimentos: cuánto es una porción de la mano (en crudo para la compra) =====
+const F = {
+  pollo:{n:"Pollo",g:"Proteínas",per:160,u:"g",cook:"≈ 120 g cocido por palma",tag:["carne"]},
+  carne:{n:"Carne magra (nalga, peceto, picada magra)",g:"Proteínas",per:160,u:"g",cook:"≈ 120 g cocida por palma",tag:["carne"]},
+  pescado:{n:"Pescado (merluza u otro)",g:"Proteínas",per:160,u:"g",cook:"≈ 130 g cocido por palma",tag:["pescado"]},
+  atun:{n:"Atún al natural",g:"Proteínas",per:1,u:"lata",cook:"1 lata escurrida por palma",tag:["pescado"]},
+  huevos:{n:"Huevos",g:"Proteínas",per:3,u:"u.",cook:"3 huevos por palma",tag:["huevo"]},
+  yogur:{n:"Yogur alto en proteína",g:"Proteínas",per:1,u:"pote",cook:"1 pote por palma",tag:["lacteo"]},
+  ricota:{n:"Ricota o queso magro",g:"Proteínas",per:120,u:"g",cook:"≈ 120 g por palma",tag:["lacteo"]},
+  lentejas:{n:"Lentejas (secas)",g:"Proteínas",per:80,u:"g",cook:"≈ 1 taza cocida por palma",tag:[]},
+  arroz:{n:"Arroz",g:"Carbohidratos",per:35,u:"g",cook:"½ taza cocido por mano",tag:[]},
+  fideos:{n:"Fideos",g:"Carbohidratos",per:35,u:"g",cook:"½ taza cocidos por mano",tag:["gluten"]},
+  papa:{n:"Papa o boniato",g:"Carbohidratos",per:150,u:"g",cook:"1 papa chica por mano",tag:[]},
+  pan:{n:"Pan (rebanadas o pan chico)",g:"Carbohidratos",per:1,u:"u.",cook:"1 rebanada grande o pan chico por mano",tag:["gluten"]},
+  avena:{n:"Avena",g:"Carbohidratos",per:30,u:"g",cook:"⅓ taza por mano",tag:[]},
+  fruta:{n:"Fruta",g:"Carbohidratos",per:1,u:"u.",cook:"1 fruta por mano",tag:[]},
+  aceite:{n:"Aceite de oliva",g:"Grasas",per:10,u:"ml",cook:"2 cucharaditas por pulgar",tag:[]},
+  palta:{n:"Palta",g:"Grasas",per:0.25,u:"u.",cook:"¼ de palta por pulgar",tag:[]},
+  nueces:{n:"Frutos secos",g:"Grasas",per:15,u:"g",cook:"un puñadito por pulgar",tag:[]},
+  verdura:{n:"Verduras variadas",g:"Verduras",per:100,u:"g",cook:"1 puño",tag:[]},
+};
+// ===== Comidas: [id, nombre, tipo, proteína, carbohidrato, grasa, ¿verduras?, extra] =====
+const M = [
+  ["d1","Huevos revueltos con tostadas","des","huevos","pan","aceite",false,"fruta"],
+  ["d2","Yogur con avena y fruta","des","yogur","avena","nueces",false,"fruta"],
+  ["d3","Tostadas con ricota y palta","des","ricota","pan","palta",false,""],
+  ["d4","Panqueque de avena y huevo","des","huevos","avena","aceite",false,"fruta"],
+  ["m1","Pollo con arroz y ensalada","main","pollo","arroz","aceite",true,""],
+  ["m2","Carne con papa al horno y verduras","main","carne","papa","aceite",true,""],
+  ["m3","Pescado con puré y ensalada","main","pescado","papa","aceite",true,""],
+  ["m4","Wok de pollo con arroz y vegetales","main","pollo","arroz","aceite",true,""],
+  ["m5","Fideos con atún y verduras salteadas","main","atun","fideos","aceite",true,""],
+  ["m6","Omelette con papa y ensalada","main","huevos","papa","aceite",true,""],
+  ["m7","Guiso de lentejas con arroz y verduras","main","lentejas","arroz","aceite",true,""],
+  ["m8","Hamburguesa casera al plato con papas al horno","main","carne","papa","aceite",true,""],
+  ["m9","Bowl de arroz con huevo, palta y verduras","main","huevos","arroz","palta",true,""],
+  ["m10","Sándwich de pollo con vegetales","main","pollo","pan","palta",true,""],
+  ["s1","Yogur con fruta","col","yogur","fruta","",false,""],
+  ["s2","Huevo duro y fruta","col","huevos","fruta","",false,""],
+  ["s3","Tostada con ricota","col","ricota","pan","",false,""],
+  ["s4","Yogur con avena","col","yogur","avena","",false,""],
+].map(r => ({id:r[0], n:r[1], t:r[2], p:r[3], c:r[4], f:r[5], v:r[6], x:r[7]}));
+const MID = Object.fromEntries(M.map(m => [m.id, m]));
+const PREFS = [["carne","No como carne ni pollo"],["pescado","No como pescado"],["huevo","No como huevo"],["lacteo","Sin lácteos"],["gluten","Sin gluten"]];
+const MEALS = [
+  {id:"2", l:"2 comidas", slots:[["Comida 1","main",.5],["Comida 2","main",.5]]},
+  {id:"3", l:"3 comidas", slots:[["Desayuno","des",.25],["Almuerzo","main",.375],["Cena","main",.375]]},
+  {id:"3c", l:"3 comidas + colación", slots:[["Desayuno","des",.22],["Almuerzo","main",.32],["Merienda","col",.14],["Cena","main",.32]]},
+  {id:"4", l:"4 comidas", slots:[["Desayuno","des",.25],["Almuerzo","main",.25],["Merienda","des",.25],["Cena","main",.25]]},
+];
+const DAYS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+const KC = {palm:140, hand:110, thumb:90, fist:25};
+
+// ===== Estado =====
+let S = {kcal:2000, prot:140, meals:"3c", no:[], week:null};
+try { const s = JSON.parse(localStorage.getItem("hyb-organizador") || "null"); if (s) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem("hyb-organizador", JSON.stringify(S)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const rh = x => Math.round(x * 2) / 2;
+const fmt = x => (x % 1 ? String(x).replace(".", ",") : String(x));
+const plural = (x, a, b) => fmt(x) + " " + (x === 1 ? a : b);
+
+// Porciones por comida
+function portions() {
+  const cfg = MEALS.find(m => m.id === S.meals);
+  return cfg.slots.map(([label, type, share]) => {
+    const k = S.kcal * share, p = S.prot * share;
+    const palms = Math.max(type === "col" ? 0.5 : 1, rh(p * 0.88 / 25));
+    const fists = type === "main" ? 2 : 0;
+    const thumbs = type === "col" ? 0 : (type === "main" ? 1 : 1);
+    let hands = rh((k - palms * KC.palm - fists * KC.fist - thumbs * KC.thumb) / KC.hand);
+    hands = Math.min(4, Math.max(type === "col" ? 0.5 : 0.5, hands));
+    let th = thumbs;
+    const est = palms * KC.palm + hands * KC.hand + th * KC.thumb + fists * KC.fist;
+    if (k - est > 100 && hands >= 3) th += 1;
+    return {label, type, palms, hands, thumbs: th, fists, kcal: palms * KC.palm + hands * KC.hand + th * KC.thumb + fists * KC.fist, prot: palms * 25 + hands * 3};
+  });
+}
+const allowed = m => ![m.p, m.c, m.f, m.x].filter(Boolean).some(f => F[f].tag.some(t => S.no.includes(t)));
+function options(type) {
+  const base = type === "des" ? M.filter(m => m.t === "des" || m.t === "col") : type === "col" ? M.filter(m => m.t === "col") : M.filter(m => m.t === "main");
+  const ok = base.filter(allowed);
+  return ok.length ? ok : base;
+}
+function fillWeek(same) {
+  const P = portions(); const w = [];
+  const idx = {};
+  for (let d = 0; d < 7; d++) {
+    w.push(P.map((sl, i) => {
+      const o = options(sl.type);
+      const key = sl.type; idx[key] = (idx[key] || 0);
+      const dd = same && d < 5 ? 0 : d;
+      return o[(dd * (sl.type === "main" ? 2 : 1) + (sl.type === "main" ? i : 0) + (same ? 0 : 0)) % o.length].id;
+    }));
+  }
+  S.week = w;
+}
+function validWeek() {
+  const P = portions();
+  if (!S.week || S.week.length !== 7 || S.week[0].length !== P.length) return false;
+  return S.week.every(day => day.every((id, i) => options(P[i].type).some(o => o.id === id)));
+}
+
+// ===== Render =====
+function renderInputs() {
+  $("kcal").value = S.kcal; $("prot").value = S.prot;
+  $("mealsChips").innerHTML = MEALS.map(m => `<button type="button" class="chip" aria-pressed="${S.meals === m.id}" data-meals="${m.id}">${m.l}</button>`).join("");
+  $("prefChips").innerHTML = PREFS.map(([k, l]) => `<button type="button" class="chip" aria-pressed="${S.no.includes(k)}" data-no="${k}">${l}</button>`).join("");
+}
+function handLines(sl) {
+  const r = [];
+  r.push(["Proteína", plural(sl.palms, "palma", "palmas")]);
+  r.push(["Carbohidratos", plural(sl.hands, "mano", "manos")]);
+  if (sl.fists) r.push(["Verduras", plural(sl.fists, "puño", "puños")]);
+  if (sl.thumbs) r.push(["Grasa", plural(sl.thumbs, "pulgar", "pulgares")]);
+  return r;
+}
+function renderPlates() {
+  const P = portions();
+  $("plates").innerHTML = P.map(sl => `<div class="plate"><h3>${sl.label}</h3><div class="t">≈ ${Math.round(sl.kcal / 10) * 10} kcal · ≈ ${Math.round(sl.prot)} g proteína</div><div class="hands">${handLines(sl).map(([a, b]) => `<div class="hand"><span>${a}</span><b>${b}</b></div>`).join("")}</div></div>`).join("");
+  const tk = P.reduce((a, s) => a + s.kcal, 0), tp = P.reduce((a, s) => a + s.prot, 0);
+  $("dayTot").innerHTML = `<span>Tu día suma <b>≈ ${Math.round(tk / 10) * 10} kcal</b> (objetivo ${S.kcal})</span><span><b>≈ ${Math.round(tp)} g</b> de proteína (objetivo ${S.prot} g)</span>`;
+}
+function renderWeek() {
+  const P = portions();
+  $("days").innerHTML = DAYS.map((d, di) => `<div class="day"><h3>${d}</h3>${P.map((sl, si) => `<div class="slot"><label for="s${di}-${si}">${sl.label.toUpperCase()}</label><select id="s${di}-${si}" data-d="${di}" data-s="${si}">${options(sl.type).map(o => `<option value="${o.id}" ${S.week[di][si] === o.id ? "selected" : ""}>${o.n}</option>`).join("")}</select></div>`).join("")}</div>`).join("");
+  // recetas: cada combinación comida + franja usada
+  const used = new Map();
+  S.week.forEach(day => day.forEach((id, si) => { const k = id + "|" + si; if (!used.has(k)) used.set(k, {m: MID[id], sl: P[si]}); }));
+  $("recipes").innerHTML = [...used.values()].map(({m, sl}) => `<details class="meal"><summary>${m.n}<span>${sl.label}</span></summary><ul>${amounts(m, sl).map(([f, q, how]) => `<li><b>${q}</b> de ${F[f].n.toLowerCase()} <span style="color:var(--muted)">(${how})</span></li>`).join("")}${m.v ? `<li><b>${plural(sl.fists, "puño", "puños")}</b> de verduras</li>` : ""}</ul></details>`).join("");
+}
+// Cantidades de cada alimento en una comida
+function amounts(m, sl) {
+  const out = [];
+  const add = (f, por, unit) => { if (!f || !por) return; out.push([f, plural(por, unit, unit + "s"), F[f].cook]); };
+  add(m.p, sl.palms, "palma");
+  let hands = sl.hands;
+  if (m.p === "lentejas") hands = Math.max(0.5, rh(hands / 2));
+  if (m.x && hands >= 1) { add(m.c, hands - 1, "mano"); add(m.x, 1, "mano"); }
+  else add(m.c, hands, "mano");
+  if (m.f) add(m.f, sl.thumbs, "pulgar");
+  return out;
+}
+function rawQty(f, portionsCount) { return portionsCount * F[f].per; }
+function shopping() {
+  const P = portions(), tot = {};
+  const put = (f, n) => { if (f && n) tot[f] = (tot[f] || 0) + rawQty(f, n); };
+  S.week.forEach(day => day.forEach((id, si) => {
+    const m = MID[id], sl = P[si];
+    put(m.p, sl.palms);
+    let hands = sl.hands; if (m.p === "lentejas") hands = Math.max(0.5, rh(hands / 2));
+    if (m.x && hands >= 1) { put(m.c, hands - 1); put(m.x, 1); } else put(m.c, hands);
+    if (m.f) put(m.f, sl.thumbs);
+    if (m.v) put("verdura", sl.fists);
+  }));
+  return tot;
+}
+function qtyText(f, q) {
+  const u = F[f].u;
+  if (u === "g" || u === "ml") { const r = Math.ceil(q / 50) * 50; if (r >= 1000) return fmt(Math.ceil(q / 100) / 10) + (u === "g" ? " kg" : " l"); return r + " " + u; }
+  if (f === "palta") return plural(Math.ceil(q), "palta", "paltas");
+  if (f === "huevos") { const n = Math.ceil(q); return n >= 12 ? `${n} (≈ ${fmt(Math.ceil(n / 6) / 2)} docenas)` : n + " u."; }
+  const n = Math.ceil(q); return `${n} ${u === "u." ? "u." : (n === 1 ? u : u + "s")}`;
+}
+function renderShop() {
+  const t = shopping(), groups = {};
+  Object.entries(t).forEach(([f, q]) => { (groups[F[f].g] = groups[F[f].g] || []).push([f, q]); });
+  $("shop").innerHTML = ["Proteínas", "Carbohidratos", "Verduras", "Grasas"].filter(g => groups[g]).map(g => `<div><h3>${g.toUpperCase()}</h3><ul>${groups[g].map(([f, q]) => `<li><span>${F[f].n}</span><b>${qtyText(f, q)}</b></li>`).join("")}</ul></div>`).join("");
+  // Plan de cocina en 2 tandas
+  const cookable = ["pollo", "carne", "pescado", "lentejas", "arroz", "fideos", "papa"];
+  const half = (from, to) => {
+    const P = portions(), tot = {};
+    S.week.slice(from, to).forEach(day => day.forEach((id, si) => {
+      const m = MID[id], sl = P[si];
+      if (cookable.includes(m.p)) tot[m.p] = (tot[m.p] || 0) + rawQty(m.p, sl.palms);
+      let hands = sl.hands; if (m.p === "lentejas") hands = Math.max(0.5, rh(hands / 2));
+      const ch = m.x && hands >= 1 ? hands - 1 : hands;
+      if (cookable.includes(m.c)) tot[m.c] = (tot[m.c] || 0) + rawQty(m.c, ch);
+    }));
+    return Object.entries(tot).map(([f, q]) => `<li>${F[f].n.split(" (")[0]}: <b>${qtyText(f, q)}</b> en crudo</li>`).join("");
+  };
+  const a = half(0, 3), b = half(3, 7);
+  $("prep").innerHTML = `<div><b>Domingo · para lunes a miércoles</b><ul>${a || "<li>Nada para cocinar por adelantado.</li>"}<li>Lavá y cortá verduras para 3 días.</li></ul></div><div><b>Miércoles · para jueves a domingo</b><ul>${b || "<li>Nada para cocinar por adelantado.</li>"}</ul></div><div><b>Cómo guardarlo</b><ul><li>En la heladera, en recipientes cerrados, de 3 a 4 días.</li><li>Cociná con poco aceite y sumá el pulgar de grasa al servir: así lo medís mejor.</li><li>Pescado, huevos y lo que se hace en 10 minutos, mejor en el momento.</li></ul></div>`;
+}
+function renderAll(refill) {
+  if (refill || !validWeek()) fillWeek(false);
+  renderInputs(); renderPlates(); renderWeek(); renderShop(); save();
+}
+
+// ===== Eventos =====
+const timers = {};
+["kcal", "prot"].forEach(id => $(id).addEventListener("input", () => {
+  clearTimeout(timers[id]); timers[id] = setTimeout(() => {
+    const v = +$(id).value; if (!v) return;
+    S[id] = Math.min(id === "kcal" ? 5000 : 300, Math.max(id === "kcal" ? 1200 : 50, v));
+    renderPlates(); renderWeek(); renderShop(); save();
+  }, 300);
+}));
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.meals) { S.meals = b.dataset.meals; renderAll(true); }
+  else if (b.dataset.no) { const k = b.dataset.no; S.no = S.no.includes(k) ? S.no.filter(x => x !== k) : [...S.no, k]; renderAll(true); }
+  else if (b.id === "btnVary") { const P = portions(); S.week = S.week.map(day => day.map((id, si) => { const o = options(P[si].type); return o[Math.floor(Math.random() * o.length)].id; })); renderWeek(); renderShop(); save(); }
+  else if (b.id === "btnSame") { S.week = S.week.map((day, d) => d > 0 && d < 5 ? [...S.week[0]] : day); renderWeek(); renderShop(); save(); toast("Lunes a viernes, mismo menú."); }
+  else if (b.id === "btnCopy") copyWeek();
+  else if (b.id === "btnPrint") { try { window.print(); } catch (_) { toast("Desde acá no se puede imprimir. Usá «Copiar mi semana»."); } }
+});
+document.addEventListener("change", e => {
+  const s = e.target; if (s.dataset.d === undefined) return;
+  S.week[+s.dataset.d][+s.dataset.s] = s.value; renderWeek(); renderShop(); save();
+});
+function weekText() {
+  const P = portions();
+  const lines = [`Hola Juanma, armé mi semana con el organizador del kit.`, `Objetivo: ${S.kcal} kcal y ${S.prot} g de proteína · ${MEALS.find(m => m.id === S.meals).l}`, ""];
+  lines.push("Mi plato por comida:");
+  P.forEach(sl => lines.push(`• ${sl.label}: ${handLines(sl).map(([a, b]) => `${b} de ${a.toLowerCase()}`).join(", ")}`));
+  lines.push("", "Mi semana:");
+  DAYS.forEach((d, di) => lines.push(`• ${d}: ${S.week[di].map((id, si) => `${P[si].label} ${MID[id].n.toLowerCase()}`).join(" · ")}`));
+  lines.push("", "¿Qué me ajustarías?");
+  return lines.join("\n");
+}
+async function copyWeek() {
+  try { await navigator.clipboard.writeText(weekText()); toast("Semana copiada. Pegala en WhatsApp."); }
+  catch (_) { toast("No se pudo copiar desde acá."); }
+}
+function toast(m) { const el = $("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+renderAll(false);
+</script>
+</body>
+</html>
